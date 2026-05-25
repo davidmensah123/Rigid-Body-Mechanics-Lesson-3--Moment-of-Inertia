@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moment of Inertia - Interactive Physics Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        .canvas-container {
+            position: relative;
+            background: #0f172a;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #334155;
+        }
+        .task-box {
+            border-left: 4px solid #8b5cf6;
+            background: #f5f3ff;
+        }
+        .derivation-block {
+            background: #f1f5f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.8;
+        }
+        .formula {
+            font-style: italic;
+            font-size: 1.25rem;
+        }
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+
+    <header class="bg-slate-950 text-white py-12 px-6 shadow-lg border-b border-purple-500/30">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-purple-200 to-indigo-400">
+                Moment of Inertia
+            </h1>
+            <div class="flex flex-wrap gap-3 mb-6">
+                <span class="bg-purple-900/60 text-purple-200 border border-purple-700/50 px-3 py-1 rounded-full text-sm font-semibold">Rotational Inertia</span>
+                <span class="bg-purple-900/60 text-purple-200 border border-purple-700/50 px-3 py-1 rounded-full text-sm font-semibold">Newton's 2nd Law for Rotation</span>
+                <span class="bg-purple-900/60 text-purple-200 border border-purple-700/50 px-3 py-1 rounded-full text-sm font-semibold">Mass Distribution</span>
+            </div>
+            <div class="bg-purple-950/55 p-6 rounded-xl border border-purple-800/40">
+                <div class="text-xs font-bold uppercase tracking-wider text-indigo-300 mb-1">AQA/OCR/EDEXCEL</div>
+                <h2 class="text-xl font-semibold mb-2 text-purple-300">Learning Objectives</h2>
+                <ul class="list-disc ml-5 space-y-1 text-slate-300">
+                    <li>Explain the physical meaning of the moment of inertia ($I$) as resistance to angular acceleration.</li>
+                    <li>Derive the relationship $\tau = I\alpha$ from Newton's Second Law for point masses.</li>
+                    <li>Calculate the moment of inertia for point-mass systems ($I = \sum m_i r_i^2$) and common geometric shapes.</li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto py-12 px-6 space-y-16">
+
+        <section class="prose prose-purple max-w-none">
+            <h2 class="text-2xl font-bold border-b-2 border-purple-200 pb-2">Nature of Science</h2>
+            <p class="italic text-slate-600">
+                "In expanding linear mechanics to rotating systems, physicists construct analogous models. Just as linear mass represents an object's resistance to a change in linear velocity, the moment of inertia ($I$) represents a body's resistance to a change in angular velocity. By realizing that mass distributed farther from the axis of rotation has a greater turning effect, engineers designed flywheels, gyroscopes, and high-efficiency bicycle wheels, transforming the capabilities of industrial machinery."
+            </p>
+        </section>
+
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-purple-200 pb-2">1. Deriving Newton's 2nd Law for Rotation</h2>
+            <p>
+                To understand why rotating bodies resist acceleration differently than translating ones, we analyze a single point particle of mass $m$ attached to a massless rigid rod of radius $r$, pivoted at one end:
+            </p>
+            
+            <div class="derivation-block space-y-2">
+                <div>Applying a tangential force $F$ causes a linear acceleration $a$:</div>
+                <div class="pl-6 font-mono text-sm font-bold text-slate-700">$$F = ma \quad (\text{Equation 1})$$</div>
+                <div>Since tangential acceleration is related to angular acceleration ($\alpha$) by $a = \alpha r$:</div>
+                <div class="pl-6 font-mono text-sm font-bold text-slate-700">$$F = m \alpha r \quad (\text{Equation 2})$$</div>
+                <div>To express this in terms of rotational torque ($\tau = Fr$), we multiply both sides by $r$:</div>
+                <div class="pl-6 font-mono text-sm font-bold text-slate-700">$$Fr = m \alpha r^2 \implies \tau = (m r^2) \alpha \quad (\text{Equation 3})$$</div>
+                <div>For an extended rigid body consisting of many individual particles, the total torque is the sum of torques on all particles:</div>
+                <div class="pl-6 font-mono text-sm font-bold text-slate-700">$$\tau = \left(\sum m_i r_i^2\right) \alpha$$</div>
+            </div>
+
+            <p>We define the quantity in parentheses as the **Moment of Inertia ($I$)** of the body:</p>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 text-center">
+                <span class="text-2xl font-serif italic text-purple-950">$$I = \sum m_i r_i^2 \quad (\text{kg m}^2)$$</span>
+                <p class="text-xs text-slate-500 mt-2">The unit of Moment of Inertia is the kilogram-meter squared ($\text{kg m}^2$). This allows us to write the rotational analog of $F = ma$:</p>
+                <div class="text-xl font-bold text-purple-900 mt-2">$$\tau = I \alpha$$</div>
+            </div>
+        </section>
+
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-purple-200 pb-2">2. Axis Dependence & Mass Distribution</h2>
+            <p>
+                Unlike linear mass, which is a constant property of an object, the moment of inertia is **highly dependent on the chosen axis of rotation**. This is because $I$ scales with the *square* of the distance ($r^2$) from the pivot.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="p-5 bg-white rounded-xl border border-slate-200 shadow-sm space-y-2">
+                    <h3 class="font-bold text-purple-950 text-base">Axis near the Center of Mass</h3>
+                    <p class="text-xs text-slate-600">
+                        When a bar rotates about its midpoint, the average distance of its particles from the pivot is small. This results in a **low moment of inertia**, making the bar easy to spin up and slow down.
+                    </p>
+                </div>
+                <div class="p-5 bg-white rounded-xl border border-slate-200 shadow-sm space-y-2">
+                    <h3 class="font-bold text-purple-950 text-base">Axis at the End of the Object</h3>
+                    <p class="text-xs text-slate-600">
+                        When the pivot is moved to one end, the same mass is distributed much farther away. Because $I \propto r^2$, this shift dramatically **increases the moment of inertia**, making it much harder to rotate.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-purple-200 pb-2">3. Moments of Inertia of Common Geometric Shapes</h2>
+            <p>
+                By integrating $\int r^2 dm$ over different geometries, physicists have derived formulas for common symmetric shapes of uniform mass $M$:
+            </p>
+
+            <div class="bg-white rounded-xl border border-slate-200 p-5 overflow-x-auto">
+                <table class="w-full text-xs text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-700">
+                            <th class="p-2 border font-bold">Geometric Shape</th>
+                            <th class="p-2 border font-bold">Rotation Axis</th>
+                            <th class="p-2 border font-bold">Inertia Formula ($I$)</th>
+                            <th class="p-2 border font-bold">Physical Example</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 font-mono">
+                        <tr>
+                            <td class="p-2 border font-sans font-semibold">Thin Ring / Hoop</td>
+                            <td class="p-2 border font-sans">Central cylinder axis</td>
+                            <td class="p-2 border font-bold text-purple-900">$$I = M R^2$$</td>
+                            <td class="p-2 border font-sans text-slate-500">Bicycle wheel (mass concentrated at the rim)</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2 border font-sans font-semibold">Solid Cylinder / Disk</td>
+                            <td class="p-2 border font-sans">Central cylinder axis</td>
+                            <td class="p-2 border font-bold text-purple-900">$$I = \frac{1}{2} M R^2$$</td>
+                            <td class="p-2 border font-sans text-slate-500">Solid pulley wheel, engine flywheel</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2 border font-sans font-semibold">Uniform Thin Rod</td>
+                            <td class="p-2 border font-sans">Center axis (perpendicular)</td>
+                            <td class="p-2 border font-bold text-purple-900">$$I = \frac{1}{12} M L^2$$</td>
+                            <td class="p-2 border font-sans text-slate-500">Helicopter blade, spinning baton</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2 border font-sans font-semibold">Uniform Thin Rod</td>
+                            <td class="p-2 border font-sans">End axis (perpendicular)</td>
+                            <td class="p-2 border font-bold text-purple-900">$$I = \frac{1}{3} M L^2$$</td>
+                            <td class="p-2 border font-sans text-slate-500">Baseball bat swinging from handle</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2 border font-sans font-semibold">Solid Uniform Sphere</td>
+                            <td class="p-2 border font-sans">Diameter axis</td>
+                            <td class="p-2 border font-bold text-purple-900">$$I = \frac{2}{5} M R^2$$</td>
+                            <td class="p-2 border font-sans text-slate-500">Billiard ball, planet rotating in space</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2 border font-sans font-semibold">Hollow Thin Sphere</td>
+                            <td class="p-2 border font-sans">Diameter axis</td>
+                            <td class="p-2 border font-bold text-purple-900">$$I = \frac{2}{3} M R^2$$</td>
+                            <td class="p-2 border font-sans text-slate-500">Basketball, hollow metal shell</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-purple-200 pb-2">4. Worked Examples</h2>
+
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                <h3 class="font-bold text-purple-950 text-base">Example 1: Point Mass Torque & Kinematics</h3>
+                <p class="text-xs text-slate-700 leading-relaxed">
+                    A rigid, uniform thin rod of length $L = 2.0\text{ m}$ and mass $M = 3.0\text{ kg}$ is pivoted smoothly about its midpoint. Two small $0.50\text{ kg}$ masses are clamped onto the rod at distances of $0.60\text{ m}$ from the central pivot on opposite sides. A tangential force of $12.0\text{ N}$ is applied perpendicularly to one extreme end of the rod. Calculate the initial angular acceleration ($\alpha$) of the assembly.
+                </p>
+                <div class="derivation-block text-xs space-y-2">
+                    <p class="font-bold text-slate-900">Solution:</p>
+                    <p><b>Step 1: Calculate the moment of inertia of each sub-component.</b><br>
+                    • The uniform rod rotating about its center axis uses $I_{\text{rod}} = \frac{1}{12} M L^2$:<br>
+                    $$I_{\text{rod}} = \frac{1}{12} \times 3.0\text{ kg} \times (2.0\text{ m})^2 = \frac{1}{12} \times 12.0 = 1.00\text{ kg m}^2$$<br>
+                    • The two attached point masses behave as individual particles ($I_{\text{point}} = m r^2$):<br>
+                    $$I_{\text{points}} = \sum m_i r_i^2 = (0.50 \times 0.60^2) + (0.50 \times 0.60^2) = 0.18 + 0.18 = 0.36\text{ kg m}^2$$<br>
+                    • The total system moment of inertia ($I_{\text{total}}$) is the sum of the components:<br>
+                    $$I_{\text{total}} = I_{\text{rod}} + I_{\text{points}} = 1.00 + 0.36 = 1.36\text{ kg m}^2$$</p>
+
+                    <p><b>Step 2: Calculate the net torque applied to the rod system.</b><br>
+                    The torque is produced by the $12.0\text{ N}$ perpendicular force acting at the extreme end of the rod. Since the pivot is at the midpoint, the lever arm distance is $r = L / 2 = 1.0\text{ m}$:<br>
+                    $$\tau = F \cdot r = 12.0\text{ N} \times 1.0\text{ m} = 12.0\text{ N m}$$</p>
+
+                    <p><b>Step 3: Solve for angular acceleration ($\alpha$).</b><br>
+                    Using Newton's Second Law for rotational systems ($\tau = I \alpha$):<br>
+                    $$\alpha = \frac{\tau}{I_{\text{total}}} = \frac{12.0\text{ N m}}{1.36\text{ kg m}^2} \approx \mathbf{8.82\text{ rad s}^{-2}}$$</p>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                <h3 class="font-bold text-purple-950 text-base">Example 2: Accelerating Flywheel Drum</h3>
+                <p class="text-xs text-slate-700 leading-relaxed">
+                    A heavy industrial flywheel shaped as a solid disk of mass $40.0\text{ kg}$ and radius $0.25\text{ m}$ is spinning at an initial angular speed of $\omega_i = 15.0\text{ rad s}^{-1}$. A friction brake pad is engaged against its edge rim, exerting a constant tangential resistance force of $30.0\text{ N}$. Calculate the number of complete turns the flywheel performs before coming to a stop.
+                </p>
+                <div class="derivation-block text-xs space-y-2">
+                    <p class="font-bold text-slate-900">Solution:</p>
+                    <p><b>Step 1: Determine the flywheel's moment of inertia.</b><br>
+                    A solid cylinder disk rotating about its central structural axis uses $I = \frac{1}{2} M R^2$:<br>
+                    $$I = \frac{1}{2} \times 40.0\text{ kg} \times (0.25\text{ m})^2 = 20.0 \times 0.0625 = 1.25\text{ kg m}^2$$</p>
+
+                    <p><b>Step 2: Determine the friction torque opposing the rotation.</b><br>
+                    The friction force acts on the rim surface ($R = 0.25\text{ m}$):<br>
+                    $$\tau_{\text{friction}} = F_{\text{friction}} \cdot R = 30.0\text{ N} \times 0.25\text{ m} = 7.50\text{ N m}$$</p>
+
+                    <p><b>Step 3: Compute the negative angular acceleration ($\alpha$).</b><br>
+                    Using the dynamic equation $\tau = I \alpha$ (treating the resistive torque as negative):<br>
+                    $$\alpha = \frac{-\tau_{\text{friction}}}{I} = \frac{-7.50\text{ N m}}{1.25\text{ kg m}^2} = -6.00\text{ rad s}^{-2}$$</p>
+
+                    <p><b>Step 4: Use angular kinematic equations to find angular displacement ($\Delta\theta$).</b><br>
+                    Using the rotational constant acceleration relationship $\omega_f^2 = \omega_i^2 + 2\alpha\Delta\theta$, with $\omega_f = 0$ at rest:<br>
+                    $$0^2 = 15.0^2 + 2(-6.00)\Delta\theta \implies 0 = 225 - 12.0\Delta\theta$$<br>
+                    $$\Delta\theta = \frac{225}{12.0} = 18.75\text{ radians}$$</p>
+
+                    <p><b>Step 5: Convert radians into complete structural revolutions.</b><br>
+                    $$\text{Revolutions} = \frac{\Delta\theta}{2\pi} = \frac{18.75}{2\pi} \approx \mathbf{2.98\text{ revolutions}}$$</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-10">
+            <h2 class="text-3xl font-bold text-indigo-950 border-b-2 border-purple-200 pb-2">5. Investigations</h2>
+
+            <div class="space-y-4">
+                <h3 class="font-bold text-xl text-indigo-950">Simulation A: Geometric Inertia Explorer</h3>
+                <p class="text-sm">
+                    Select different geometric configurations and adjust their Mass ($M$) and Radius ($R$) or Length ($L$). Click **Apply Motor Torque** to observe how the shape accelerates. Notice how shapes with mass concentrated farther from the center (like the Thin Hoop) accelerate much more slowly than those with mass closer to the center (like the Solid Sphere) under the same torque!
+                </p>
+
+                <div class="canvas-container h-[420px] flex flex-col justify-between p-4 bg-slate-900" id="sandbox-shapes">
+                    <div class="flex justify-between items-center text-white text-xs font-mono bg-black/40 p-2 rounded">
+                        <div>Shape: <span id="lbl-shape-name" class="text-purple-400 font-bold">Thin Hoop</span></div>
+                        <div>Moment of Inertia ($I$): <span id="lbl-shape-i" class="text-emerald-400 font-bold">0.000 kg m²</span></div>
+                        <div>Angular Acceleration ($\alpha$): <span id="lbl-shape-alpha" class="text-amber-400">0.00 rad/s²</span></div>
+                        <div>Angular Velocity ($\omega$): <span id="lbl-shape-omega" class="text-cyan-400 font-bold">0.00 rad/s</span></div>
+                    </div>
+
+                    <div class="relative w-full h-52 flex items-center justify-center bg-slate-950 rounded-xl border border-slate-800 overflow-hidden">
+                        <svg width="340" height="200" viewBox="0 0 340 200" class="overflow-visible">
+                            <circle cx="170" cy="100" r="10" fill="#475569" stroke="#cbd5e1" stroke-width="1.5" />
+                            <circle cx="170" cy="100" r="3" fill="#000" />
+
+                            <g id="svg-shape-group" transform="translate(170, 100) rotate(0)">
+                                </g>
+
+                            <path id="svg-torque-arrow" d="M 245 100 L 245 40" stroke="#f43f5e" stroke-width="2.5" marker-end="url(#arrow-red)" />
+                            <text x="252" y="70" font-size="8" fill="#f43f5e" font-weight="bold">Motor Force (F)</text>
+
+                            <defs>
+                                <marker id="arrow-red" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#f43f5e" /></marker>
+                            </defs>
+                        </svg>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-white text-xs items-center">
+                        <div>
+                            <label class="block text-slate-300 font-semibold mb-1">Select Shape:</label>
+                            <select id="select-shape" class="w-full bg-slate-800 border border-slate-700 p-1 rounded text-white text-xs focus:ring-2 focus:ring-purple-500 outline-none" onchange="loadShapePreset()">
+                                <option value="hoop" selected>Thin Hoop ($I = M R^2$)</option>
+                                <option value="cylinder">Solid Cylinder ($I = \frac{1}{2} M R^2$)</option>
+                                <option value="sphere">Solid Sphere ($I = \frac{2}{5} M R^2$)</option>
+                                <option value="rod_center">Thin Rod (Mid-pivot) ($I = \frac{1}{12} M L^2$)</option>
+                                <option value="rod_end">Thin Rod (End-pivot) ($I = \frac{1}{3} M L^2$)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 font-semibold mb-1">Mass ($M$): <span id="slider-m-lbl" class="text-purple-400">1.50 kg</span></label>
+                            <input type="range" id="slider-m" min="0.50" max="5.00" step="0.10" value="1.50" class="w-full bg-slate-700 h-1 rounded" oninput="updateShapeSim()">
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 font-semibold mb-1">Dimension ($R$ or $L$): <span id="slider-r-lbl" class="text-purple-400">0.75 m</span></label>
+                            <input type="range" id="slider-r" min="0.25" max="1.50" step="0.05" value="0.75" class="w-full bg-slate-700 h-1 rounded" oninput="updateShapeSim()">
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="toggleMotorTorque()" id="btn-motor" class="flex-1 bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-1 rounded transition text-center text-xs">Apply Torque</button>
+                            <button onclick="resetShapeSim()" class="flex-1 bg-slate-700 hover:bg-slate-600 text-white font-bold py-2 px-1 rounded transition text-center text-xs">Reset</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="font-bold text-xl text-indigo-950">Simulation B: Discrete Mass Distribution Lab</h3>
+                <p class="text-sm">
+                    Recreate Slide Question 3! Slide two $1.0\text{ kg}$ mass blocks along a massless rod. Toggle the pivot axis between **Position A** (central) and **Position B** (offset). Observe how the system's total moment of inertia $\sum m_i r_i^2$ recalculates live as you move the blocks farther from the axis.
+                </p>
+
+                <div class="canvas-container h-[420px] flex flex-col justify-between p-4 bg-slate-900" id="sandbox-distribution">
+                    <div class="flex justify-between items-center text-white text-xs font-mono bg-black/40 p-2 rounded">
+                        <div>Discrete System: <span class="text-purple-400 font-bold">2-Mass Rod</span></div>
+                        <div>Mass 1 Position ($r_1$): <span id="lbl-dist-r1" class="text-cyan-400">0.40 m</span></div>
+                        <div>Mass 2 Position ($r_2$): <span id="lbl-dist-r2" class="text-cyan-400">0.40 m</span></div>
+                        <div>Total Inertia ($I$): <span id="lbl-dist-i" class="text-emerald-400 font-bold">0.320 kg m²</span></div>
+                    </div>
+
+                    <div class="relative w-full h-56 flex items-center justify-center bg-slate-950 rounded-xl border border-slate-800 overflow-hidden">
+                        <svg width="340" height="200" viewBox="0 0 340 200" class="overflow-visible">
+                            <line x1="50" y1="140" stroke="#475569" stroke-width="1.5" x2="290" y2="140" />
+                            <text x="50" y="152" font-size="7" fill="#64748b" text-anchor="middle">-40cm</text>
+                            <text x="110" y="152" font-size="7" fill="#64748b" text-anchor="middle">-20cm</text>
+                            <text x="170" y="152" font-size="7" fill="#64748b" text-anchor="middle">0cm</text>
+                            <text x="230" y="152" font-size="7" fill="#64748b" text-anchor="middle">+20cm</text>
+                            <text x="290" y="152" font-size="7" fill="#64748b" text-anchor="middle">+40cm</text>
+
+                            <rect x="42" y="94" width="256" height="12" fill="#334155" stroke="#475569" rx="3" />
+
+                            <g id="svg-dist-pivot" transform="translate(170, 0)">
+                                <line x1="0" y1="50" x2="0" y2="150" stroke="#ef4444" stroke-width="2" stroke-dasharray="3" />
+                                <circle cx="0" cy="100" r="6" fill="#ef4444" stroke="#ffffff" stroke-width="1.5" />
+                                <text x="0" y="45" font-size="8" fill="#ef4444" font-weight="bold" text-anchor="middle" id="lbl-pivot-name">Pivot (A)</text>
+                            </g>
+
+                            <g id="svg-dist-mass1" transform="translate(110, 0)">
+                                <rect x="-12" y="80" width="24" height="40" fill="#a855f7" stroke="#cbd5e1" rx="2" />
+                                <text x="0" y="104" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">1 kg</text>
+                            </g>
+
+                            <g id="svg-dist-mass2" transform="translate(230, 0)">
+                                <rect x="-12" y="80" width="24" height="40" fill="#a855f7" stroke="#cbd5e1" rx="2" />
+                                <text x="0" y="104" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">1 kg</text>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-white text-xs items-center">
+                        <div>
+                            <span class="block text-slate-300 font-semibold mb-1">Select Axis:</span>
+                            <div class="flex gap-2">
+                                <button onclick="setDistAxis('A')" id="btn-axis-a" class="flex-1 bg-purple-600 text-white font-bold py-1.5 rounded transition text-center border border-purple-500">Axis A (Center)</button>
+                                <button onclick="setDistAxis('B')" id="btn-axis-b" class="flex-1 bg-slate-800 hover:bg-slate-700 text-white font-bold py-1.5 rounded transition text-center border border-slate-700">Axis B (Offset)</button>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 font-semibold mb-1">Left Mass 1 Position ($x_1$): <span id="slider-pos1-lbl" class="text-cyan-400">-40 cm</span></label>
+                            <input type="range" id="slider-pos1" min="-40" max="0" step="5" value="-40" class="w-full bg-slate-700 h-1 rounded" oninput="updateDistSim()">
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 font-semibold mb-1">Right Mass 2 Position ($x_2$): <span id="slider-pos2-lbl" class="text-cyan-400">+40 cm</span></label>
+                            <input type="range" id="slider-pos2" min="0" max="40" step="5" value="40" class="w-full bg-slate-700 h-1 rounded" oninput="updateDistSim()">
+                        </div>
+                        <div class="text-[10px] text-slate-400 leading-tight">
+                            Radius $r_i$ is computed as the absolute distance from the mass to the active pivot position: $I = m_1 r_1^2 + m_2 r_2^2$.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="font-bold text-xl text-indigo-950">Simulation C: Flywheel Tension Pull Lab</h3>
+                <p class="text-sm">
+                    A cylindrical solid drum has a rope wound around its rim. Apply a constant pulling force ($F$) to unwind the rope. Watch the drum accelerate angularly and track its final velocity ($\omega$) at the exact instant the rope runs out.
+                </p>
+
+                <div class="canvas-container h-[420px] flex flex-col justify-between p-4 bg-slate-900" id="sandbox-drum">
+                    <div class="flex justify-between items-center text-white text-xs font-mono bg-black/40 p-2 rounded">
+                        <div>Status: <span id="drum-state-lbl" class="text-purple-400 font-bold">At Rest</span></div>
+                        <div>Torque ($\tau$): <span id="drum-torque-lbl" class="text-cyan-400">0.00 Nm</span></div>
+                        <div>Velocity ($\omega$): <span id="drum-omega-lbl" class="text-amber-400">0.00 rad/s</span></div>
+                        <div>Rope Unwound: <span id="drum-unwound-lbl" class="text-emerald-400">0.00 m</span></div>
+                    </div>
+
+                    <div class="relative w-full h-56 flex items-center justify-center bg-slate-950 rounded-xl border border-slate-800 overflow-hidden">
+                        <svg width="340" height="200" viewBox="0 0 340 200" class="overflow-visible">
+                            <circle cx="130" cy="100" r="50" id="svg-drum-circle" fill="#1e293b" stroke="#cbd5e1" stroke-width="2" />
+                            <circle cx="130" cy="100" r="4" fill="#ffffff" />
+                            
+                            <line x1="130" y1="100" x2="180" y2="100" id="svg-drum-spoke" stroke="#64748b" stroke-width="2" />
+
+                            <line x1="180" y1="100" x2="180" y2="180" id="svg-drum-rope" stroke="#94a3b8" stroke-width="2.5" />
+
+                            <g id="svg-drum-arrow" transform="translate(180, 180)">
+                                <path d="M 0 0 L 0 30" stroke="#f43f5e" stroke-width="3" marker-end="url(#arrow-red-drum)" />
+                                <text x="10" y="20" font-size="8" fill="#f43f5e" font-weight="bold" id="lbl-drum-force">8.0 N</text>
+                            </g>
+
+                            <defs>
+                                <marker id="arrow-red-drum" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#f43f5e" /></marker>
+                            </defs>
+                        </svg>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-white text-xs items-center">
+                        <div>
+                            <label class="block text-slate-300 font-semibold mb-1">Rope Length: <span id="slider-drum-len-lbl">5.0 m</span></label>
+                            <input type="range" id="slider-drum-len" min="2.0" max="8.0" step="0.5" value="5.0" class="w-full bg-slate-700 h-1 rounded" oninput="updateDrumSimValues()">
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 font-semibold mb-1">Pull Force ($F$): <span id="slider-drum-f-lbl">8.0 N</span></label>
+                            <input type="range" id="slider-drum-f" min="2.0" max="15.0" step="0.5" value="8.0" class="w-full bg-slate-700 h-1 rounded" oninput="updateDrumSimValues()">
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 font-semibold mb-1">Drum Radius ($R$): <span id="slider-drum-r-lbl">0.30 m</span></label>
+                            <input type="range" id="slider-drum-r" min="0.15" max="0.50" step="0.05" value="0.30" class="w-full bg-slate-700 h-1 rounded" oninput="updateDrumSimValues()">
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="runDrumPull()" id="btn-drum-pull" class="flex-1 bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-3 rounded transition text-center text-xs">Pull Rope</button>
+                            <button onclick="resetDrumSim()" class="flex-1 bg-slate-700 hover:bg-slate-600 text-white font-bold py-2 px-3 rounded transition text-center text-xs">Reset</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-10">
+            <h2 class="text-3xl font-bold text-center text-indigo-950 pt-8">Calculation Challenges</h2>
+
+            <div class="bg-white p-8 rounded-2xl shadow-md border border-slate-200">
+                <div class="flex items-start justify-between mb-4 border-b pb-2">
+                    <h3 class="text-xl font-bold text-indigo-900">Task 1: Discrete Moments of Inertia</h3>
+                    <span class="text-slate-400 font-mono text-sm">[6 Marks]</span>
+                </div>
+                
+                <div class="bg-slate-950 rounded-xl p-4 flex justify-center mb-4 border border-slate-800">
+                    <svg width="340" height="80" viewBox="0 0 340 80" class="overflow-visible">
+                        <line x1="30" y1="40" x2="310" y2="40" stroke="#475569" stroke-width="4" />
+                        <text x="30" y="30" font-size="8" fill="#94a3b8" text-anchor="middle">20cm</text>
+                        <text x="100" y="30" font-size="8" fill="#94a3b8" text-anchor="middle">20cm</text>
+                        <text x="170" y="30" font-size="8" fill="#94a3b8" text-anchor="middle">20cm</text>
+                        <text x="240" y="30" font-size="8" fill="#94a3b8" text-anchor="middle">20cm</text>
+
+                        <circle cx="100" cy="40" r="12" fill="#8b5cf6" stroke="#ffffff" />
+                        <text x="100" y="43" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">1 kg</text>
+
+                        <circle cx="240" cy="40" r="12" fill="#8b5cf6" stroke="#ffffff" />
+                        <text x="240" y="43" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">1 kg</text>
+
+                        <circle cx="170" cy="40" r="4" fill="#ef4444" />
+                        <text x="170" y="60" font-size="8" fill="#ef4444" font-weight="bold" text-anchor="middle">Axis A</text>
+
+                        <circle cx="310" cy="40" r="4" fill="#3b82f6" />
+                        <text x="310" y="60" font-size="8" fill="#3b82f6" font-weight="bold" text-anchor="middle">Axis B</text>
+                    </svg>
+                </div>
+
+                <p class="mb-4 text-sm leading-relaxed">
+                    Two $1.0\text{ kg}$ point masses are attached to a horizontal rod of negligible mass as shown in the diagram. Each segment on the rod represents a length of exactly $20.0\text{ cm}$ ($0.20\text{ m}$).
+                </p>
+                
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <p class="font-bold text-sm">a) Calculate the total moment of inertia ($I_A$) of the system when rotated about Axis A (midpoint). [3 marks]</p>
+                        <div class="flex gap-4 items-center mt-1">
+                            <input type="number" id="task1a-input" class="p-2 border border-slate-300 rounded-lg w-48 outline-none focus:ring-2 focus:ring-purple-500" placeholder="Inertia A" step="0.01">
+                            <span class="text-slate-500 text-sm">$\text{kg m}^2$</span>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="font-bold text-sm">b) Calculate the total moment of inertia ($I_B$) of the system when rotated about Axis B (rightmost end). [3 marks]</p>
+                        <div class="flex gap-4 items-center mt-1">
+                            <input type="number" id="task1b-input" class="p-2 border border-slate-300 rounded-lg w-48 outline-none focus:ring-2 focus:ring-purple-500" placeholder="Inertia B" step="0.01">
+                            <span class="text-slate-500 text-sm">$\text{kg m}^2$</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex gap-4">
+                    <button onclick="checkTask1()" class="bg-purple-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-purple-700 transition">Check Answers</button>
+                    <button onclick="toggleSolution('sol-1')" class="bg-slate-100 text-slate-700 px-6 py-2 rounded-lg font-bold hover:bg-slate-200">Show Full Solution</button>
+                </div>
+                <p id="msg-task-1" class="mt-4 font-medium"></p>
+                <div id="sol-1" class="hidden mt-4 p-6 bg-slate-50 border-l-4 border-purple-500 rounded text-sm space-y-4">
+                    <strong>Step-by-step Solution:</strong><br>
+                    <p><b>Part a): Axis A (Midpoint)</b><br>
+                    Compute the radial distances from Axis A to each mass:<br>
+                    • Left mass: $r_1 = 0.20\text{ m}$<br>
+                    • Right mass: $r_2 = 0.20\text{ m}$<br>
+                    Using the discrete moment of inertia formula:<br>
+                    $$I_A = m_1 r_1^2 + m_2 r_2^2 = (1.0 \times 0.20^2) + (1.0 \times 0.20^2)$$<br>
+                    $$I_A = 0.040 + 0.040 = \mathbf{0.08\text{ kg m}^2}.$$</p>
+                    
+                    <p><b>Part b): Axis B (End)</b><br>
+                    Compute the radial distances from Axis B (at the rightmost end):<br>
+                    • Left mass: $r_1 = 20\text{ cm} + 20\text{ cm} + 20\text{ cm} = 60\text{ cm} = 0.60\text{ m}$<br>
+                    • Right mass: $r_2 = 20\text{ cm} = 0.20\text{ m}$<br>
+                    Using the same formula:<br>
+                    $$I_B = m_1 r_1^2 + m_2 r_2^2 = (1.0 \times 0.60^2) + (1.0 \times 0.20^2)$$<br>
+                    $$I_B = 0.360 + 0.040 = \mathbf{0.40\text{ kg m}^2}.$$</p>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow-md border border-slate-200">
+                <div class="flex items-start justify-between mb-4 border-b pb-2">
+                    <h3 class="text-xl font-bold text-indigo-900">Task 2: Bicycle Wheel Dynamics</h3>
+                    <span class="text-slate-400 font-mono text-sm">[5 Marks]</span>
+                </div>
+                <p class="mb-4 text-sm leading-relaxed">
+                    A bicycle wheel is mounted horizontally. The wheel has a mass of $0.79\text{ kg}$ and a radius of $0.45\text{ m}$. Assume the mass of the spokes and axle is negligible ($I_{\text{wheel}} = M R^2 \approx 0.16\text{ kg m}^2$).
+                </p>
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <p class="font-bold text-sm">a) A constant driving force of $20.0\text{ N}$ is applied tangentially to the rim of the wheel. Calculate the driving torque ($\tau$) produced. [2 marks]</p>
+                        <div class="flex gap-4 items-center mt-1">
+                            <input type="number" id="task2a-input" class="p-2 border border-slate-300 rounded-lg w-48 outline-none focus:ring-2 focus:ring-purple-500" placeholder="Torque" step="0.1">
+                            <span class="text-slate-500 text-sm">$\text{N m}$</span>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="font-bold text-sm">b) A constant frictional torque of $1.5\text{ N m}$ opposes the rotation. Calculate the resultant angular acceleration ($\alpha$) of the wheel. [3 marks]</p>
+                        <div class="flex gap-4 items-center mt-1">
+                            <input type="number" id="task2b-input" class="p-2 border border-slate-300 rounded-lg w-48 outline-none focus:ring-2 focus:ring-purple-500" placeholder="Angular Accel" step="0.01">
+                            <span class="text-slate-500 text-sm">$\text{rad s}^{-2}$</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex gap-4">
+                    <button onclick="checkTask2()" class="bg-purple-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-purple-700 transition">Check Answers</button>
+                    <button onclick="toggleSolution('sol-2')" class="bg-slate-100 text-slate-700 px-6 py-2 rounded-lg font-bold hover:bg-slate-200">Show Full Solution</button>
+                </div>
+                <p id="msg-task-2" class="mt-4 font-medium"></p>
+                <div id="sol-2" class="hidden mt-4 p-6 bg-slate-50 border-l-4 border-purple-500 rounded text-sm space-y-4">
+                    <strong>Step-by-step Solution:</strong><br>
+                    <p><b>Part a): Driving Torque ($\tau$)</b><br>
+                    Torque is the product of force and radius (acting perpendicularly at the rim):<br>
+                    $$\tau_{\text{drive}} = F \cdot R = 20.0\text{ N} \times 0.45\text{ m} = \mathbf{9.0\text{ N m}}.$$</p>
+                    
+                    <p><b>Part b): Angular Acceleration ($\alpha$)</b><br>
+                    Compute the net torque acting on the wheel:<br>
+                    $$\tau_{\text{net}} = \tau_{\text{drive}} - \tau_{\text{friction}} = 9.0\text{ N m} - 1.5\text{ N m} = 7.5\text{ N m}$$<br>
+                    Using Newton's Second Law for rotation ($\tau_{\text{net}} = I \alpha$):<br>
+                    $$\alpha = \frac{\tau_{\text{net}}}{I} = \frac{7.5\text{ N m}}{0.16\text{ kg m}^2} = \mathbf{46.875\text{ rad s}^{-2}} \quad (\text{approx. } 46.9\text{ rad s}^{-2}).$$</p>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow-md border border-slate-200">
+                <div class="flex items-start justify-between mb-4 border-b pb-2">
+                    <h3 class="text-xl font-bold text-indigo-900">Task 3: Cylindrical Solid Drum</h3>
+                    <span class="text-slate-400 font-mono text-sm">[6 Marks]</span>
+                </div>
+                <p class="mb-4 text-sm Stadium leading-relaxed">
+                    A cylindrical solid drum of radius $0.30\text{ m}$ and moment of inertia $I = 0.40\text{ kg m}^2$ has a rope of length $5.0\text{ m}$ wound around it. The rope is pulled with a constant force of $8.0\text{ N}$ until it fully unwinds and slips off.
+                </p>
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <p class="font-bold text-sm">Calculate the angular velocity ($\omega$) of the drum at the exact instant the rope leaves the drum, assuming it starts from rest. [6 marks]</p>
+                        <div class="flex gap-4 items-center mt-1">
+                            <input type="number" id="task3-input" class="p-2 border border-slate-300 rounded-lg w-48 outline-none focus:ring-2 focus:ring-purple-500" placeholder="Angular velocity" step="0.01">
+                            <span class="text-slate-500 text-sm">$\text{rad s}^{-1}$</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex gap-4">
+                    <button onclick="checkTask3()" class="bg-purple-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-purple-700 transition">Check Answer</button>
+                    <button onclick="toggleSolution('sol-3')" class="bg-slate-100 text-slate-700 px-6 py-2 rounded-lg font-bold hover:bg-slate-200">Show Full Solution</button>
+                </div>
+                <p id="msg-task-3" class="mt-4 font-medium"></p>
+                <div id="sol-3" class="hidden mt-4 p-6 bg-slate-50 border-l-4 border-purple-500 rounded text-sm space-y-4">
+                    <strong>Step-by-step Solution:</strong><br>
+                    <p>1. Calculate applied torque:<br>
+                    $$\tau = F \cdot R = 8.0\text{ N} \times 0.30\text{ m} = 2.40\text{ N m}$$</p>
+                    <p>2. Calculate angular acceleration using Newton's Second Law for rotation ($\tau = I \alpha$):<br>
+                    $$\alpha = \frac{\tau}{I} = \frac{2.40\text{ N m}}{0.40\text{ kg m}^2} = 6.0\text{ rad s}^{-2}$$</p>
+                    <p>3. Calculate total angular displacement ($\Delta \theta$) of the drum as the $5.0\text{ m}$ rope unwinds:<br>
+                    $$\Delta \theta = \frac{L}{R} = \frac{5.0\text{ m}}{0.30\text{ m}} = 16.67\text{ radians}$$</p>
+                    <p>4. Use the rotational kinematic equation ($\omega_f^2 = \omega_i^2 + 2\alpha\Delta\theta$) to find final angular velocity:<br>
+                    $$\omega_f^2 = 0 + (2 \times 6.0 \times 16.67) = 200 \implies \omega_f = \sqrt{200} \approx \mathbf{14.14\text{ rad s}^{-1}} \quad (\text{approx. } 14.1\text{ rad s}^{-1}).$$</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-8 bg-purple-50/30 p-8 rounded-3xl border border-purple-100">
+            <h2 class="text-3xl font-bold text-indigo-900 border-b-2 border-purple-200 pb-2">Quick Knowledge Check</h2>
+            <div id="quiz-container" class="space-y-8">
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">1. How is the moment of inertia ($I$) conceptually defined in rotational physics?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(1, 'A')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-1">A: The net translational momentum of a body.</button>
+                        <button onclick="checkMCQ(1, 'B')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-1">B: A measure of a rigid body's resistance to angular acceleration.</button>
+                        <button onclick="checkMCQ(1, 'C')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-1">D: The total gravitational mass of the axle.</button>
+                    </div>
+                    <p id="feedback-1" class="hidden font-medium text-sm"></p>
+                </div>
+
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">2. Under what condition is the moment of inertia of a rigid body at its absolute minimum?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(2, 'A')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-2">A: When the rotation axis is shifted as far from the center of mass as possible.</button>
+                        <button onclick="checkMCQ(2, 'B')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-2">B: When the axis of rotation passes directly through the object's Center of Mass.</button>
+                        <button onclick="checkMCQ(2, 'C')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-2">C: When the body undergoes pure translational sliding.</button>
+                    </div>
+                    <p id="feedback-2" class="hidden font-medium text-sm"></p>
+                </div>
+
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">3. A hollow cylinder and a solid cylinder of identical mass ($M$) and radius ($R$) are released down an incline. Which has the larger moment of inertia?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(3, 'A')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-3">A: The hollow cylinder, because its mass is distributed farther from the axis ($I = M R^2$).</button>
+                        <button onclick="checkMCQ(3, 'B')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-3">B: The solid cylinder, because it is denser inside ($I = \frac{1}{2} M R^2$).</button>
+                        <button onclick="checkMCQ(3, 'C')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-3">C: They have the same inertia because their masses are identical.</button>
+                    </div>
+                    <p id="feedback-3" class="hidden font-medium text-sm"></p>
+                </div>
+
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">4. What is the equivalent rotational equation of motion to Newton's Second Law ($F = ma$)?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(4, 'A')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-4">A: $L = I \omega$</button>
+                        <button onclick="checkMCQ(4, 'B')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-4">B: $\tau = I \alpha$</button>
+                        <button onclick="checkMCQ(4, 'C')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-4">C: $I = \sum m r^2$</button>
+                        <button onclick="checkMCQ(4, 'D')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-4">D: $v = \omega r$</button>
+                    </div>
+                    <p id="feedback-4" class="hidden font-medium text-sm"></p>
+                </div>
+
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">5. If the radius of a solid sphere is halved while keeping its mass constant, by what factor does its moment of inertia change?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(5, 'A')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-5">A: It is halved ($0.5\times$).</button>
+                        <button onclick="checkMCQ(5, 'B')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-5">B: It is quartered ($0.25\times$).</button>
+                        <button onclick="checkMCQ(5, 'C')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-5">C: It remains completely unchanged.</button>
+                        <button onclick="checkMCQ(5, 'D')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-5">D: It is quadrupled ($4\times$).</button>
+                    </div>
+                    <p id="feedback-5" class="hidden font-medium text-sm"></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-950 text-purple-200 py-12 px-6 text-center text-sm border-t border-purple-950">
+        <p>&copy; 2026 Moment of Inertia learning module. Scientific typography and equations formatted in LaTeX.</p>
+    </footer>
+
+    <script>
+        // Global variables for Simulators
+        let simActiveShape = "hoop";
+        let shapeM = 1.5;
+        let shapeR = 0.75;
+        let shapeI = 0;
+        let shapeAlpha = 0;
+        let shapeOmega = 0;
+        let isMotorOn = false;
+        let shapeAngle = 0;
+        let shapeAnimId;
+
+        // --- 1. GEOMETRIC INERTIA EXPLORER (Simulation A) ---
+        function loadShapePreset() {
+            simActiveShape = document.getElementById('select-shape').value;
+            const rSlider = document.getElementById('slider-r');
+            if (simActiveShape.includes('rod')) {
+                document.getElementById('slider-r-lbl').previousSibling.textContent = "Length (L): ";
+                rSlider.min = 0.50;
+                rSlider.max = 3.00;
+                rSlider.step = 0.10;
+                if (rSlider.value < 0.5) rSlider.value = 1.5;
+            } else {
+                document.getElementById('slider-r-lbl').previousSibling.textContent = "Radius (R): ";
+                rSlider.min = 0.25;
+                rSlider.max = 1.50;
+                rSlider.step = 0.05;
+                if (rSlider.value > 1.5) rSlider.value = 0.75;
+            }
+            updateShapeSim();
+        }
+
+        function updateShapeSim() {
+            shapeM = parseFloat(document.getElementById('slider-m').value);
+            shapeR = parseFloat(document.getElementById('slider-r').value);
+
+            document.getElementById('slider-m-lbl').innerText = shapeM.toFixed(2) + ' kg';
+            document.getElementById('slider-r-lbl').innerText = shapeR.toFixed(2) + ' m';
+
+            // Calculate inertia based on selected shape
+            const nameEl = document.getElementById('lbl-shape-name');
+            if (simActiveShape === 'hoop') {
+                shapeI = shapeM * Math.pow(shapeR, 2);
+                nameEl.innerText = "Thin Hoop (I = MR²)";
+            } else if (simActiveShape === 'cylinder') {
+                shapeI = 0.5 * shapeM * Math.pow(shapeR, 2);
+                nameEl.innerText = "Solid Cylinder (I = ½MR²)";
+            } else if (simActiveShape === 'sphere') {
+                shapeI = 0.4 * shapeM * Math.pow(shapeR, 2);
+                nameEl.innerText = "Solid Sphere (I = ⅖MR²)";
+            } else if (simActiveShape === 'rod_center') {
+                shapeI = (1 / 12) * shapeM * Math.pow(shapeR, 2);
+                nameEl.innerText = "Thin Rod - Mid-pivot (I = ¹/₁₂ML²)";
+            } else if (simActiveShape === 'rod_end') {
+                shapeI = (1 / 3) * shapeM * Math.pow(shapeR, 2);
+                nameEl.innerText = "Thin Rod - End-pivot (I = ⅓ML²)";
+            }
+
+            document.getElementById('lbl-shape-i').innerText = shapeI.toFixed(4) + ' kg m²';
+
+            // Net Torque = r_force * Force. Force = 5 N when motor on, acting at r = shapeR
+            // For rods, torque acts at L/2 (or L for end)
+            const rForce = (simActiveShape === 'rod_center') ? shapeR / 2 : shapeR;
+            const motorForce = isMotorOn ? 5.0 : 0.0;
+            const torque = motorForce * rForce;
+            
+            shapeAlpha = torque / shapeI;
+            document.getElementById('lbl-shape-alpha').innerText = shapeAlpha.toFixed(2) + ' rad/s²';
+
+            drawShapeVector(shapeR);
+        }
+
+        function drawShapeVector(dim) {
+            const grp = document.getElementById('svg-shape-group');
+            if (!grp) return;
+            grp.innerHTML = '';
+
+            // scale factor: 1 meter = 50 pixels
+            const scale = 50;
+            const radPx = dim * scale;
+
+            if (simActiveShape === 'hoop') {
+                // outer ring
+                const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                circle.setAttribute('cx', '0'); circle.setAttribute('cy', '0');
+                circle.setAttribute('r', radPx);
+                circle.setAttribute('fill', 'none'); circle.setAttribute('stroke', '#a855f7');
+                circle.setAttribute('stroke-width', '6');
+                grp.appendChild(circle);
+
+                // thin indicators
+                for(let i=0; i<4; i++){
+                    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+                    const radians = (i * 90) * Math.PI / 180;
+                    line.setAttribute('x1', '0'); line.setAttribute('y1', '0');
+                    line.setAttribute('x2', radPx * Math.cos(radians)); line.setAttribute('y2', radPx * Math.sin(radians));
+                    line.setAttribute('stroke', '#cbd5e1'); line.setAttribute('stroke-width', '0.5');
+                    grp.appendChild(line);
+                }
+            } else if (simActiveShape === 'cylinder') {
+                // solid disk
+                const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                circle.setAttribute('cx', '0'); circle.setAttribute('cy', '0');
+                circle.setAttribute('r', radPx);
+                circle.setAttribute('fill', '#334155'); circle.setAttribute('stroke', '#cbd5e1');
+                circle.setAttribute('stroke-width', '1.5');
+                grp.appendChild(circle);
+
+                // radial line pointer
+                const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+                line.setAttribute('x1', '0'); line.setAttribute('y1', '0');
+                line.setAttribute('x2', radPx); line.setAttribute('y2', '0');
+                line.setAttribute('stroke', '#f43f5e'); line.setAttribute('stroke-width', '2');
+                grp.appendChild(line);
+            } else if (simActiveShape === 'sphere') {
+                // solid sphere with shading lines
+                const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                circle.setAttribute('cx', '0'); circle.setAttribute('cy', '0');
+                circle.setAttribute('r', radPx);
+                circle.setAttribute('fill', '#1e293b'); circle.setAttribute('stroke', '#cbd5e1');
+                circle.setAttribute('stroke-width', '1.5');
+                grp.appendChild(circle);
+
+                // shading ellipse
+                const ellipse = document.createElementNS("http://www.w3.org/2000/svg", "ellipse");
+                ellipse.setAttribute('cx', '0'); ellipse.setAttribute('cy', '0');
+                ellipse.setAttribute('rx', radPx); ellipse.setAttribute('ry', radPx / 2.5);
+                ellipse.setAttribute('fill', 'none'); ellipse.setAttribute('stroke', '#64748b');
+                ellipse.setAttribute('stroke-width', '1');
+                grp.appendChild(ellipse);
+
+                const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+                line.setAttribute('x1', '0'); line.setAttribute('y1', '0');
+                line.setAttribute('x2', radPx); line.setAttribute('y2', '0');
+                line.setAttribute('stroke', '#fb923c'); line.setAttribute('stroke-width', '2');
+                grp.appendChild(line);
+            } else if (simActiveShape === 'rod_center') {
+                // uniform rod pivoted at center (0,0)
+                const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+                rect.setAttribute('x', -radPx / 2); rect.setAttribute('y', '-4');
+                rect.setAttribute('width', radPx); rect.setAttribute('height', '8');
+                rect.setAttribute('fill', '#64748b'); rect.setAttribute('stroke', '#cbd5e1');
+                rect.setAttribute('stroke-width', '1');
+                grp.appendChild(rect);
+
+                // pivot dot at center
+                const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                circle.setAttribute('cx', '0'); circle.setAttribute('cy', '0');
+                circle.setAttribute('r', '3'); circle.setAttribute('fill', '#ef4444');
+                grp.appendChild(circle);
+            } else if (simActiveShape === 'rod_end') {
+                // uniform rod pivoted at end
+                const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+                // shifted so left end is at 0
+                rect.setAttribute('x', '0'); rect.setAttribute('y', '-4');
+                rect.setAttribute('width', radPx); rect.setAttribute('height', '8');
+                rect.setAttribute('fill', '#64748b'); rect.setAttribute('stroke', '#cbd5e1');
+                rect.setAttribute('stroke-width', '1');
+                grp.appendChild(rect);
+
+                // pivot dot at left end
+                const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                circle.setAttribute('cx', '0'); circle.setAttribute('cy', '0');
+                circle.setAttribute('r', '3'); circle.setAttribute('fill', '#ef4444');
+                grp.appendChild(circle);
+            }
+
+            // Reposition torque force arrow in parent SVG coordinate space
+            const arrow = document.getElementById('svg-torque-arrow');
+            if (arrow) {
+                const forceX = 170 + radPx;
+                arrow.setAttribute('d', `M ${forceX} 100 L ${forceX} 40`);
+                const text = document.getElementById('lbl-drum-force');
+                if (text) text.setAttribute('x', forceX + 10);
+            }
+        }
+
+        function toggleMotorTorque() {
+            isMotorOn = !isMotorOn;
+            const btn = document.getElementById('btn-motor');
+            if (isMotorOn) {
+                btn.innerText = "Kill Motor";
+                btn.className = "flex-1 bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-1 rounded transition text-center text-xs";
+                document.getElementById('svg-torque-arrow').setAttribute('visibility', 'visible');
+            } else {
+                btn.innerText = "Apply Torque";
+                btn.className = "flex-1 bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-1 rounded transition text-center text-xs";
+                document.getElementById('svg-torque-arrow').setAttribute('visibility', 'hidden');
+            }
+            updateShapeSim();
+        }
+
+        function resetShapeSim() {
+            isMotorOn = false;
+            shapeOmega = 0;
+            shapeAngle = 0;
+            const btn = document.getElementById('btn-motor');
+            btn.innerText = "Apply Torque";
+            btn.className = "flex-1 bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-1 rounded transition text-center text-xs";
+            document.getElementById('svg-torque-arrow').setAttribute('visibility', 'hidden');
+            updateShapeSim();
+        }
+
+        function stepShapeRotation() {
+            // integration step
+            const dt = 0.016; // step approx
+            if (isMotorOn) {
+                shapeOmega += shapeAlpha * dt;
+            } else {
+                // apply tiny passive friction deceleration so it slowly glides to stop
+                shapeOmega = Math.max(0, shapeOmega - 0.2 * dt);
+            }
+
+            shapeAngle += shapeOmega * dt;
+            if (shapeAngle >= Math.PI * 2) shapeAngle -= Math.PI * 2;
+
+            document.getElementById('lbl-shape-omega').innerText = shapeOmega.toFixed(2) + ' rad/s';
+
+            // Rotate graphical element group
+            const grp = document.getElementById('svg-shape-group');
+            if (grp) {
+                grp.setAttribute('transform', `translate(170, 100) rotate(${shapeAngle * 180 / Math.PI})`);
+            }
+
+            requestAnimationFrame(stepShapeRotation);
+        }
+
+        // Initialize Shape Lab
+        loadShapePreset();
+        document.getElementById('svg-torque-arrow').setAttribute('visibility', 'hidden');
+        requestAnimationFrame(stepShapeRotation);
+
+
+        // --- 2. DISCRETE MASS DISTRIBUTION LAB (Simulation B) ---
+        let distPivot = 'A'; // 'A' (center x=0) or 'B' (end x=+40cm)
+        let distPos1 = -40; // cm
+        let distPos2 = 40; // cm
+        let distMass = 1.0; // kg
+
+        function setDistAxis(axis) {
+            distPivot = axis;
+            const btnA = document.getElementById('btn-axis-a');
+            const btnB = document.getElementById('btn-axis-b');
+            const nameEl = document.getElementById('lbl-pivot-name');
+            const pivotGrp = document.getElementById('svg-dist-pivot');
+
+            if (axis === 'A') {
+                btnA.className = "flex-1 bg-purple-600 text-white font-bold py-1.5 rounded transition text-center border border-purple-500";
+                btnB.className = "flex-1 bg-slate-800 hover:bg-slate-700 text-white font-bold py-1.5 rounded transition text-center border border-slate-700";
+                nameEl.innerText = "Pivot (A)";
+                pivotGrp.setAttribute('transform', 'translate(170, 0)');
+            } else {
+                btnB.className = "flex-1 bg-purple-600 text-white font-bold py-1.5 rounded transition text-center border border-purple-500";
+                btnA.className = "flex-1 bg-slate-800 hover:bg-slate-700 text-white font-bold py-1.5 rounded transition text-center border border-slate-700";
+                nameEl.innerText = "Pivot (B)";
+                // shift pivot to rightmost end of rod (which is at x=290 on scale)
+                pivotGrp.setAttribute('transform', 'translate(290, 0)');
+            }
+
+            updateDistSim();
+        }
+
+        function updateDistSim() {
+            distPos1 = parseInt(document.getElementById('slider-pos1').value);
+            distPos2 = parseInt(document.getElementById('slider-pos2').value);
+
+            document.getElementById('slider-pos1-lbl').innerText = distPos1 + ' cm';
+            document.getElementById('slider-pos2-lbl').innerText = '+' + distPos2 + ' cm';
+
+            // calculate real radii (r in meters) relative to the selected pivot coordinate
+            // Rod center is at scale coordinate 170. 10 cm = 30 pixels.
+            const pivotX = (distPivot === 'A') ? 0 : 40; // in cm
+            const r1 = Math.abs(distPos1 - pivotX) / 100; // m
+            const r2 = Math.abs(distPos2 - pivotX) / 100; // m
+
+            document.getElementById('lbl-dist-r1').innerText = r1.toFixed(2) + ' m';
+            document.getElementById('lbl-dist-r2').innerText = r2.toFixed(2) + ' m';
+
+            // I = m1*r1^2 + m2*r2^2
+            const discreteI = (distMass * r1 * r1) + (distMass * r2 * r2);
+            document.getElementById('lbl-dist-i').innerText = discreteI.toFixed(3) + ' kg m²';
+
+            // Reposition mass graphic blocks
+            const block1 = document.getElementById('svg-dist-mass1');
+            const block2 = document.getElementById('svg-dist-mass2');
+
+            // scale: 0cm is x=170. 1cm = 3px.
+            block1.setAttribute('transform', `translate(${170 + (distPos1 * 3)}, 0)`);
+            block2.setAttribute('transform', `translate(${170 + (distPos2 * 3)}, 0)`);
+        }
+
+        // Initialize discrete distribution lab
+        setDistAxis('A');
+
+
+        // --- 3. FLYWHEEL ROPE PULL LAB (Simulation C) ---
+        let drumRopeLen = 5.0; // m
+        let drumForce = 8.0; // N
+        let drumR = 0.30; // m
+        let drumI = 0.40; // kg m²
+        
+        let drumOmega = 0;
+        let drumAngle = 0;
+        let drumUnwound = 0;
+        let drumRunning = false;
+        let drumAnimId;
+
+        function updateDrumSimValues() {
+            if (drumRunning) return;
+
+            drumRopeLen = parseFloat(document.getElementById('slider-drum-len').value);
+            drumForce = parseFloat(document.getElementById('slider-drum-f').value);
+            drumR = parseFloat(document.getElementById('slider-drum-r').value);
+
+            document.getElementById('slider-drum-len-lbl').innerText = drumRopeLen.toFixed(1) + ' m';
+            document.getElementById('slider-drum-f-lbl').innerText = drumForce.toFixed(1) + ' N';
+            document.getElementById('slider-drum-r-lbl').innerText = drumR.toFixed(2) + ' m';
+
+            // torque = F * r
+            const torque = drumForce * drumR;
+            document.getElementById('drum-torque-lbl').innerText = torque.toFixed(2) + ' Nm';
+
+            // Animate drum radius in SVG
+            // scale: 0.30 m = 50px radius
+            const scaleR = (drumR / 0.30) * 50;
+            document.getElementById('svg-drum-circle').setAttribute('r', scaleR);
+            document.getElementById('svg-drum-spoke').setAttribute('x2', 130 + scaleR);
+
+            // update hanging rope position tangent point x=130+scaleR
+            const tangentX = 130 + scaleR;
+            document.getElementById('svg-drum-rope').setAttribute('x1', tangentX);
+            document.getElementById('svg-drum-rope').setAttribute('x2', tangentX);
+            document.getElementById('svg-drum-arrow').setAttribute('transform', `translate(${tangentX}, 140)`);
+            document.getElementById('lbl-drum-force').innerText = drumForce.toFixed(1) + ' N';
+        }
+
+        function runDrumPull() {
+            if (drumRunning) return;
+            drumRunning = true;
+            drumOmega = 0;
+            drumAngle = 0;
+            drumUnwound = 0;
+
+            document.getElementById('btn-drum-pull').disabled = true;
+            document.getElementById('btn-drum-pull').classList.add('bg-slate-500', 'cursor-not-allowed');
+
+            animateDrumUnwinding();
+        }
+
+        function animateDrumUnwinding() {
+            if (!drumRunning) return;
+
+            const torque = drumForce * drumR;
+            // alpha = torque / I
+            const alpha = torque / drumI;
+
+            const dt = 0.016; // 60fps step approximation
+            drumOmega += alpha * dt;
+            
+            // dTheta = omega * dt
+            const deltaTheta = drumOmega * dt;
+            drumAngle += deltaTheta;
+            
+            // unwound rope distance: s = theta * r
+            drumUnwound += deltaTheta * drumR;
+
+            if (drumUnwound < drumRopeLen) {
+                // continues unwinding
+                document.getElementById('drum-state-lbl').innerText = "UNWINDING CABLE";
+                document.getElementById('drum-state-lbl').className = "text-purple-400 font-bold animate-pulse";
+                document.getElementById('drum-omega-lbl').innerText = drumOmega.toFixed(2) + ' rad/s';
+                document.getElementById('drum-unwound-lbl').innerText = drumUnwound.toFixed(2) + ' m';
+
+                // update spin visuals
+                const scaleR = (drumR / 0.30) * 50;
+                const spokeX = 130 + scaleR * Math.cos(drumAngle);
+                const spokeY = 100 + scaleR * Math.sin(drumAngle);
+                document.getElementById('svg-drum-spoke').setAttribute('x2', spokeX);
+                document.getElementById('svg-drum-spoke').setAttribute('y2', spokeY);
+
+                // shorten hanging rope visually as it unrolls
+                const tangentX = 130 + scaleR;
+                const ropeFraction = (drumRopeLen - drumUnwound) / drumRopeLen;
+                const ropeLenY = 100 + (ropeFraction * 80);
+                document.getElementById('svg-drum-rope').setAttribute('y2', ropeLenY);
+                document.getElementById('svg-drum-arrow').setAttribute('transform', `translate(${tangentX}, ${ropeLenY})`);
+
+                drumAnimId = requestAnimationFrame(animateDrumUnwinding);
+            } else {
+                // rope runs out!
+                drumRunning = false;
+                document.getElementById('drum-state-lbl').innerText = "ROPE RELEASED";
+                document.getElementById('drum-state-lbl').className = "text-green-400 font-bold";
+                document.getElementById('drum-omega-lbl').innerText = drumOmega.toFixed(2) + ' rad/s';
+                document.getElementById('drum-unwound-lbl').innerText = drumRopeLen.toFixed(2) + ' m (Empty)';
+                
+                // Hide hanging rope completely as it slips off
+                document.getElementById('svg-drum-rope').setAttribute('y2', '100');
+                document.getElementById('svg-drum-arrow').setAttribute('transform', 'translate(0,0)');
+
+                document.getElementById('btn-drum-pull').disabled = false;
+                document.getElementById('btn-drum-pull').classList.remove('bg-slate-500', 'cursor-not-allowed');
+            }
+        }
+
+        function resetDrumSim() {
+            drumRunning = false;
+            cancelAnimationFrame(drumAnimId);
+            drumOmega = 0;
+            drumAngle = 0;
+            drumUnwound = 0;
+
+            document.getElementById('btn-drum-pull').disabled = false;
+            document.getElementById('btn-drum-pull').classList.remove('bg-slate-500', 'cursor-not-allowed');
+
+            document.getElementById('drum-state-lbl').innerText = "At Rest";
+            document.getElementById('drum-state-lbl').className = "text-purple-400 font-bold";
+            document.getElementById('drum-omega-lbl').innerText = '0.00 rad/s';
+            document.getElementById('drum-unwound-lbl').innerText = '0.00 m';
+
+            // restore complete visual rope
+            const scaleR = (drumR / 0.30) * 50;
+            document.getElementById('svg-drum-rope').setAttribute('y2', '180');
+            document.getElementById('svg-drum-spoke').setAttribute('x2', 130 + scaleR);
+            document.getElementById('svg-drum-spoke').setAttribute('y2', '100');
+            updateDrumSimValues();
+        }
+
+        updateDrumSimValues();
+
+
+        // --- 4. CHALLENGE WORKBOOK DATA VALIDATION ---
+        function toggleSolution(id) {
+            document.getElementById(id).classList.toggle('hidden');
+        }
+
+        function checkTask1() {
+            const valA = parseFloat(document.getElementById('task1a-input').value);
+            const valB = parseFloat(document.getElementById('task1b-input').value);
+            const msg = document.getElementById('msg-task-1');
+
+            // Exact answers derived:
+            // a) Ia = 0.08 kg m^2
+            // b) Ib = 0.40 kg m^2
+            let correctA = Math.abs(valA - 0.08) < 0.005;
+            let correctB = Math.abs(valB - 0.40) < 0.005;
+
+            if (correctA && correctB) {
+                msg.textContent = "Correct! Midpoint inertia is exactly 0.08 kg m² and end-axis is 0.40 kg m².";
+                msg.className = "mt-4 font-semibold text-green-600";
+            } else if (correctA || correctB) {
+                msg.textContent = `Partial Success! ${correctA ? 'Part (a) is correct.' : 'Part (b) is correct.'} Check the other section.`;
+                msg.className = "mt-4 font-semibold text-amber-600";
+            } else {
+                msg.textContent = "Both answers are incorrect. Check your formulas: I = Σm_i r_i^2.";
+                msg.className = "mt-4 font-semibold text-red-600";
+            }
+        }
+
+        function checkTask2() {
+            const valA = parseFloat(document.getElementById('task2a-input').value);
+            const valB = parseFloat(document.getElementById('task2b-input').value);
+            const msg = document.getElementById('msg-task-2');
+
+            // Slide equations exact answers:
+            // a) Torque = 9.0 Nm
+            // b) alpha = 46.875 (accept 46.9) rad/s^2
+            let correctA = Math.abs(valA - 9.0) < 0.1;
+            let correctB = Math.abs(valB - 46.875) < 0.2 || Math.abs(valB - 46.9) < 0.2;
+
+            if (correctA && correctB) {
+                msg.textContent = "Correct! Driving torque is 9.0 Nm and angular acceleration is approx. 46.9 rad/s².";
+                msg.className = "mt-4 font-semibold text-green-600";
+            } else if (correctA || correctB) {
+                msg.textContent = "Partial success. Double-check your deceleration/net torque adjustments or kinematic steps.";
+                msg.className = "mt-4 font-semibold text-amber-600";
+            } else {
+                msg.textContent = "Incorrect. Use standard rotational equivalents: τ = FR, and α = τ_net / I.";
+                msg.className = "mt-4 font-semibold text-red-600";
+            }
+        }
+
+        function checkTask3() {
+            const val = parseFloat(document.getElementById('task3-input').value);
+            const msg = document.getElementById('msg-task-3');
+
+            // ω = √200 ≈ 14.14 rad/s
+            if (Math.abs(val - 14.14) < 0.1 || Math.abs(val - 14.1) < 0.1) {
+                msg.textContent = "Correct! The final angular velocity is exactly √200 ≈ 14.14 rad s⁻¹.";
+                msg.className = "mt-4 font-semibold text-green-600";
+            } else {
+                msg.textContent = "Incorrect. Compute the driving torque, find the angular acceleration, and integrate over the angular displacement.";
+                msg.className = "mt-4 font-semibold text-red-600";
+            }
+        }
+
+
+        // --- 5. MULTIPLE CHOICE RECOGNITION INTERACTION ---
+        const mcqAnswers = {
+            1: 'B',
+            2: 'B',
+            3: 'A',
+            4: 'B',
+            5: 'B'
+        };
+
+        function checkMCQ(qNum, selected) {
+            const feedback = document.getElementById(`feedback-${qNum}`);
+            const buttons = document.querySelectorAll(`.quiz-opt-${qNum}`);
+            
+            feedback.classList.remove('hidden', 'text-green-600', 'text-red-600');
+            
+            if (selected === mcqAnswers[qNum]) {
+                feedback.innerText = "Correct! Your understanding of rotational systems and rotational inertia is excellent.";
+                feedback.classList.add('text-green-600');
+            } else {
+                feedback.innerText = `Incorrect. The correct answer was option ${mcqAnswers[qNum]}.`;
+                feedback.classList.add('text-red-600');
+            }
+            feedback.classList.remove('hidden');
+
+            buttons.forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-purple-500');
+                if (btn.innerText.startsWith(selected)) {
+                    btn.classList.add('ring-2', 'ring-purple-500');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
+```
